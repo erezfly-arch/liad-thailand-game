@@ -486,6 +486,55 @@
     white-space: nowrap;
   }
   #toast.show { opacity: 1; }
+
+  /* Premium 3D-inspired visual refresh */
+  body { background: radial-gradient(ellipse at 50% 0%, #1b3a52 0%, #090f1d 48%, #050812 100%); }
+  #app { background: linear-gradient(160deg,rgba(9,17,31,.98),rgba(11,22,38,.98)); }
+  .top-bar { background: rgba(5,12,23,.96); box-shadow: 0 8px 28px rgba(0,0,0,.35); }
+  .stat-pill { border:1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px rgba(255,255,255,.06); }
+  .screen { padding:20px; }
+  .hero-title { filter: drop-shadow(0 8px 20px rgba(0,0,0,.45)); }
+  .room-card { background:linear-gradient(145deg,rgba(36,57,79,.92),rgba(12,24,42,.96)); border:1px solid rgba(148,190,220,.22); box-shadow:0 12px 24px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.08); transform:translateZ(0); }
+  .room-card:active { transform:translateY(2px) scale(.98); }
+  .btn { box-shadow:0 9px 22px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.42); }
+  .hud-bar,.story-box { box-shadow:0 12px 28px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08); }
+  .poker-screen { background:radial-gradient(ellipse at 50% 20%,rgba(20,89,75,.22),transparent 58%); gap:10px; }
+  .poker-heading { display:flex;justify-content:space-between;align-items:center;gap:12px; }
+  .poker-heading h2 { margin:4px 0 0;font-size:22px;font-weight:900;letter-spacing:-.5px; }
+  .eyebrow { color:#c9a96e;font-size:9px;font-weight:900;letter-spacing:2px; }
+  .chip-bank { min-width:100px;padding:9px 12px;border-radius:14px;text-align:center;background:linear-gradient(145deg,#26394b,#101c2c);border:1px solid rgba(226,190,117,.35);box-shadow:0 8px 18px #0006,inset 0 1px #ffffff20; }
+  .chip-bank small,.poker-info small { display:block;color:#a8b6c4;font-size:10px; }
+  .chip-bank strong { display:block;color:#f4d28c;font-size:19px; }
+  .chip-bank i { color:#d5b36f;font-style:normal; }
+  .poker-info { display:grid;grid-template-columns:repeat(3,1fr);gap:7px; }
+  .poker-info>div { background:linear-gradient(145deg,#1a2a3b,#0d1725);border:1px solid #ffffff17;border-radius:12px;padding:8px;text-align:center;box-shadow:0 5px 12px #0003; }
+  .poker-info strong { display:block;color:#f7e4bd;font-size:14px;margin-top:2px; }
+  .casino-table { perspective:900px; margin:2px 0 0; }
+  .table-rim { height:17px;margin:0 10px -7px;border-radius:50%;background:linear-gradient(90deg,#4c2c17,#c08b4b 18%,#6d4526 50%,#d3a36a 82%,#402516);box-shadow:0 7px 10px #0009;position:relative;z-index:2; }
+  .table-felt { position:relative;min-height:330px;padding:14px 12px 12px;border-radius:48% / 12%;background:radial-gradient(ellipse at 50% 45%,#1a7555 0%,#10533e 48%,#073525 100%);border:8px solid #704521;box-shadow:inset 0 0 0 2px #d2a36b66,inset 0 0 45px #00180f,0 18px 28px #0009;transform:rotateX(4deg); }
+  .table-felt:before { content:"";position:absolute;inset:9px;border:1px solid #e8c78b55;border-radius:48% / 12%;pointer-events:none; }
+  .seat { display:flex;align-items:center;gap:8px;position:relative;z-index:1;color:#fff;text-shadow:0 2px 4px #000; }
+  .seat .avatar { width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e6c68b,#73502c);border:2px solid #f4d89f;box-shadow:0 3px 8px #0009;font-size:20px; }
+  .seat b { display:block;font-size:12px; }.seat small { display:block;font-size:9px;color:#d5e7dc; }
+  .dealer-tag { margin-right:auto;padding:3px 7px;border-radius:99px;background:#d9b36d;color:#24170c;font-size:8px;font-weight:900;letter-spacing:1px;text-shadow:none; }
+  .player-tag { background:#a7d8ff;color:#09213a; }
+  .hand-label { text-align:center;color:#d6e9d9;font-size:10px;font-weight:800;margin:8px 0 3px;text-shadow:0 2px 3px #001a10; }
+  .cards-row { gap:6px;margin:4px 0;min-height:57px;align-items:center; }
+  .poker-card { width:clamp(43px,12vw,57px);height:clamp(62px,17vw,79px);border-radius:8px;background:linear-gradient(145deg,#fff 0%,#f4f1e8 72%,#d9d6cb 100%);border:1px solid #fff;position:relative;box-shadow:0 7px 12px #00180f99, inset 0 1px #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotateY(calc((var(--card-i) - 2) * 1.2deg)) translateZ(7px);animation:cardDeal .35s cubic-bezier(.2,.8,.2,1) both; }
+  .poker-card b { font-size:22px;line-height:1; }.poker-card span { font-size:22px;line-height:1.05; }.poker-card small { position:absolute;left:4px;top:4px;font-size:7px;font-weight:900; }
+  .poker-card.red { color:#c52b3a; }.poker-card:not(.red) { color:#162434; }
+  .poker-card.back { color:#e6c782;background:repeating-linear-gradient(45deg,#102a47 0 5px,#173b5e 5px 10px);border:2px solid #e5c887; }
+  .card-back-mark { font-size:29px; }.poker-card.back small { position:static;font-size:6px;letter-spacing:1px; }
+  @keyframes cardDeal { from { opacity:0;transform:translateY(-18px) rotateY(35deg) scale(.8); } to { opacity:1; } }
+  .pot-display { display:flex;justify-content:center;align-items:center;gap:9px;color:#f7dfaa;font-size:11px;font-weight:800;margin:5px 0 2px;text-shadow:0 2px 4px #00180f; }
+  .pot-display span { color:#e8c36f;font-size:17px; }.pot-display b { color:#fff;font-size:15px; }
+  .community-label { margin-top:4px; }.player-label { color:#f5d99d;margin-top:5px; }
+  .poker-result { min-height:55px;padding:11px 13px;border-radius:14px;background:linear-gradient(145deg,#17283a,#0d1725);border:1px solid #d6b16b55;color:#f5e4c5;font-size:13px;line-height:1.45;text-align:center;box-shadow:0 8px 18px #0004; }
+  .poker-progress { height:5px;border-radius:99px;background:#ffffff17;overflow:hidden; }.poker-progress span { display:block;height:100%;background:linear-gradient(90deg,#b48a4a,#f3d28e);transition:width .3s; }
+  .poker-actions { display:grid;grid-template-columns:1.3fr 1fr;gap:8px; }.poker-actions .btn { padding:12px 8px;font-size:14px;border-radius:13px; }.poker-actions .btn:disabled { opacity:.45;filter:grayscale(1); }
+  .poker-help { margin:0;color:#91a3b5;font-size:10px;line-height:1.45;text-align:center; }
+  @media(max-width:380px) { .screen { padding:14px; }.table-felt { min-height:310px;padding:12px 8px; }.poker-heading h2 {font-size:19px;} }
+
 </style>
 </head>
 <body>
@@ -497,7 +546,7 @@
     </div>
     <div style="display:flex; gap:8px;">
       <button class="icon-btn" id="home-btn" title="תפריט ראשי">🏠</button>
-      <button class="icon-btn" id="sound-btn" title="סאונד">🔊</button>
+      <button class="icon-btn" id="sound-btn" title="אפקטים כבויים · לחץ להפעלה">🔇</button>
     </div>
   </div>
 
@@ -506,24 +555,24 @@
   <!-- TITLE SCREEN -->
   <div id="screen-title" class="screen active">
     <div style="text-align:center; margin:auto 0;">
-      <div class="hero-badge">5 חדרים • פסקול חי לכל חדר • בוס אחרון</div>
+      <div class="hero-badge">5 חדרים • משחק שקט • בוס אחרון</div>
       <div style="font-size:62px; margin:6px 0;">🇹🇭🏠</div>
       <h1 class="hero-title">המסע של ליעד לתאילנד</h1>
       <p style="color:var(--text-muted); font-size:14px; margin:6px 0 14px 0; line-height:1.5;">
         עבור את חמשת הבתים של החברים בדרך למטוס לתאילנד.<br>
-        הפעל סאונד — לכל חדר יש וייב משלו!
+        המשחק מתחיל בשקט. אפקטים לבחירה בכפתור הצליל למעלה.
       </p>
 
       <div class="room-grid">
         <div class="room-card" onclick="startRoom(1)">
           <span class="emoji">🃏</span>
           <div class="name">1. הבית של עוז</div>
-          <div class="sub">טקסס הולדם</div>
+          <div class="sub">פוקר אמיתי · טקסס הולדם</div>
         </div>
         <div class="room-card" onclick="startRoom(2)">
           <span class="emoji">🎹</span>
           <div class="name">2. הבית של גדי</div>
-          <div class="sub">זיכרון מוזיקלי</div>
+          <div class="sub">זיכרון מוזיקלי · ללא מוזיקת רקע</div>
         </div>
         <div class="room-card" onclick="startRoom(3)">
           <span class="emoji">🍔</span>
@@ -548,27 +597,37 @@
   </div>
 
   <!-- ROOM 1: OZ (TEXAS HOLD'EM) -->
-  <div id="screen-room1" class="screen">
-    <div class="hud-bar">
-      <span>🃏 הבית של עוז • טקסס הולדם</span>
-      <span>ז'יטונים: <span id="oz-chips">1000</span></span>
+  <div id="screen-room1" class="screen poker-screen">
+    <div class="poker-heading">
+      <div><span class="eyebrow">PRIVATE TABLE · THAILAND TOUR</span><h2>♠ שולחן הפוקר של עוז</h2></div>
+      <div class="chip-bank"><small>הערימה שלך</small><strong><span id="oz-chips">1000</span> <i>◆</i></strong></div>
     </div>
-    <p style="font-size:13px; color:var(--text-muted); text-align:center; margin:0 0 8px 0;">
-      נצח סיבוב פוקר מול עוז (או הגע ל-1500 ז'יטונים) כדי להמשיך לבית של גדי.
-    </p>
-    <div class="poker-table">
-      <div style="font-size:12px; color:#bbf7d0;">היד של עוז</div>
-      <div class="cards-row" id="oz-dealer-cards"></div>
-      <div style="font-size:12px; color:#fbbf24; margin-top:6px;">קלפי קהילה (שולחן)</div>
-      <div class="cards-row" id="oz-board-cards"></div>
-      <div style="font-size:12px; color:#bbf7d0; margin-top:6px;">היד של ליעד</div>
-      <div class="cards-row" id="oz-player-cards"></div>
+    <div class="poker-info">
+      <div><small>קופה</small><strong id="oz-pot">200</strong></div>
+      <div><small>שלב היד</small><strong id="oz-stage">פלופ · 3 קלפים</strong></div>
+      <div><small>כניסה</small><strong>100 ◆</strong></div>
     </div>
-    <div id="oz-status" style="text-align:center; font-weight:800; color:var(--accent-gold); margin-bottom:10px; min-height:22px;"></div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-      <button class="btn" id="oz-deal-btn" onclick="ozDealOrShow()">פתח קלפים / חלק יד</button>
-      <button class="btn btn-secondary" onclick="ozFold()">קפל (יד חדשה)</button>
+    <div class="casino-table">
+      <div class="table-rim"></div>
+      <div class="table-felt">
+        <div class="seat dealer-seat"><div class="avatar">😎</div><div><b>עוז</b><small>היריב שלך</small></div><span class="dealer-tag">DEALER</span></div>
+        <div class="hand-label">היד של עוז</div>
+        <div class="cards-row dealer-cards" id="oz-dealer-cards"></div>
+        <div class="pot-display"><span>◆</span> קופה <b id="oz-pot-center">200</b> <span>◆</span></div>
+        <div class="hand-label community-label">קלפי הקהילה</div>
+        <div class="cards-row board-cards" id="oz-board-cards"></div>
+        <div class="hand-label player-label">הקלפים שלך · ליעד</div>
+        <div class="cards-row player-cards" id="oz-player-cards"></div>
+        <div class="seat player-seat"><div class="avatar">🧢</div><div><b>ליעד</b><small>אתה</small></div><span class="dealer-tag player-tag">YOU</span></div>
+      </div>
     </div>
+    <div class="poker-result" id="oz-status" aria-live="polite">קיבלת שני קלפים. חשוף את הקלפים הבאים כדי להגיע לשואודאון.</div>
+    <div class="poker-progress" aria-label="התקדמות היד"><span id="oz-progress" style="width:33%"></span></div>
+    <div class="poker-actions">
+      <button class="btn poker-main-action" id="oz-deal-btn" onclick="ozDealOrShow()">חשוף קלף רביעי</button>
+      <button class="btn btn-secondary" id="oz-fold-btn" onclick="ozFold()">פרוש מהיד · ‎−50 ◆</button>
+    </div>
+    <p class="poker-help">איך משחקים? חושפים את הטרן והריבר, ואז משווים את צירוף חמשת הקלפים הטוב ביותר. דירוג היד שלך והיד של עוז יוצגו בסיום.</p>
   </div>
 
   <!-- ROOM 2: GADI (MUSIC MEMORY) -->
@@ -688,53 +747,44 @@
 </div>
 
 <script>
-  // --- SOUND ENGINE ---
+  // --- QUIET SOUND ENGINE: no background music; effects are opt-in ---
   let audioCtx = null;
-  let soundOn = true;
+  let soundOn = false;
   let bgTimer = null;
   let currentRoom = 0;
 
   function initAudio() {
+    if (!soundOn) return;
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') audioCtx.resume();
   }
 
-  function tone(freq, type='triangle', dur=0.12, vol=0.1) {
-    if (!soundOn || !audioCtx) return;
+  function tone(freq, type='triangle', dur=0.12, vol=0.045) {
+    if (!soundOn) return;
+    initAudio();
+    if (!audioCtx) return;
     const o = audioCtx.createOscillator();
     const g = audioCtx.createGain();
     o.type = type;
     o.frequency.setValueAtTime(freq, audioCtx.currentTime);
-    g.gain.setValueAtTime(vol, audioCtx.currentTime);
+    g.gain.setValueAtTime(Math.min(vol, 0.045), audioCtx.currentTime);
     g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
     o.connect(g); g.connect(audioCtx.destination);
     o.start(); o.stop(audioCtx.currentTime + dur);
   }
 
-  function startRoomMusic(room) {
+  function startRoomMusic() {
     if (bgTimer) { clearInterval(bgTimer); bgTimer = null; }
-    if (!soundOn) return;
-    const melodies = {
-      1: [220, 261, 329, 293, 246, 329, 392, 329], // Oz poker lounge
-      2: [293, 329, 392, 440, 523, 440, 392, 329], // Gadi studio groove
-      3: [196, 246, 293, 349, 293, 246, 220, 261], // Erez diner vibe
-      4: [196, 196, 293, 196, 233, 293, 349, 261], // Ben Makbula wrestling
-      5: [146, 146, 220, 146, 174, 174, 261, 196]  // Adi boss tension
-    };
-    const m = melodies[room] || melodies[1];
-    let idx = 0;
-    bgTimer = setInterval(() => {
-      if (!soundOn || !audioCtx) return;
-      tone(m[idx % m.length], room === 5 ? 'sawtooth' : 'triangle', 0.14, 0.025);
-      idx++;
-    }, room >= 4 ? 250 : 340);
   }
 
+  document.getElementById('sound-btn').textContent = '🔇';
+  document.getElementById('sound-btn').title = 'אפקטים כבויים · לחץ להפעלה';
   document.getElementById('sound-btn').onclick = () => {
     soundOn = !soundOn;
-    document.getElementById('sound-btn').textContent = soundOn ? '🔊' : '🔇';
+    document.getElementById('sound-btn').textContent = soundOn ? '🔉' : '🔇';
+    document.getElementById('sound-btn').title = soundOn ? 'אפקטים מופעלים · לחץ להשתקה' : 'אפקטים כבויים · לחץ להפעלה';
     if (!soundOn && bgTimer) { clearInterval(bgTimer); bgTimer = null; }
-    else if (soundOn && currentRoom >= 1 && currentRoom <= 5) startRoomMusic(currentRoom);
+    if (soundOn) initAudio();
   };
 
   document.getElementById('home-btn').onclick = () => {
@@ -768,12 +818,10 @@
 
   function startRoom(num) {
     stopBenLoop();
-    initAudio();
-    tone(440, 'triangle', 0.08, 0.1);
     currentRoom = num;
     document.getElementById('room-label').textContent = roomNames[num];
     showScreen('screen-room' + num);
-    startRoomMusic(num);
+    startRoomMusic();
     if (num === 1) initOz();
     if (num === 2) initGadi();
     if (num === 3) initErez();
@@ -781,76 +829,146 @@
     if (num === 5) initAdi();
   }
 
-  // --- ROOM 1: OZ (TEXAS HOLD'EM) ---
+  // --- ROOM 1: OZ · REAL TEXAS HOLD'EM HAND RANKING ---
   const ranks = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
   const suits = ['♠','♥','♦','♣'];
-  let ozChips = 1000, ozRevealed = false, ozPlayer = [], ozDealer = [], ozBoard = [];
+  const rankValue = Object.fromEntries(ranks.map((r,i)=>[r,i+2]));
+  const handNames = ['קלף גבוה','זוג','שני זוגות','שלישייה','רצף','צבע','פול האוס','רביעייה','רצף צבע','רויאל פלאש'];
+  let ozChips = 1000, ozRevealed = false, ozPlayer = [], ozDealer = [], ozBoard = [], ozStage = 0;
 
   function drawCard() {
     const r = ranks[Math.floor(Math.random()*ranks.length)];
     const s = suits[Math.floor(Math.random()*suits.length)];
-    return { r, s, val: ranks.indexOf(r) + 2, red: s === '♥' || s === '♦' };
+    return { r, s, val: rankValue[r], red: s === '♥' || s === '♦' };
   }
 
   function renderCards(elId, cards, hideAll=false) {
     const el = document.getElementById(elId);
-    el.innerHTML = cards.map(c => {
-      if (hideAll) return `<div class="card back">?</div>`;
-      return `<div class="card ${c.red?'red':''}">${c.r}<span>${c.s}</span></div>`;
+    el.innerHTML = cards.map((c,i) => {
+      if (hideAll) return `<div class="card poker-card back" style="--card-i:${i}"><span class="card-back-mark">♠</span><small>LIAD TOUR</small></div>`;
+      return `<div class="card poker-card ${c.red?'red':''}" style="--card-i:${i}"><b>${c.r}</b><span>${c.s}</span><small>${c.r}${c.s}</small></div>`;
     }).join('');
   }
 
+  function evaluateFive(cards) {
+    const vals = cards.map(c=>c.val).sort((a,b)=>b-a);
+    const counts = {};
+    cards.forEach(c=>counts[c.val]=(counts[c.val]||0)+1);
+    const groups = Object.entries(counts).map(([v,n])=>({v:+v,n})).sort((a,b)=>b.n-a.n || b.v-a.v);
+    const flush = cards.every(c=>c.s===cards[0].s);
+    const unique = [...new Set(vals)];
+    let straightHigh = 0;
+    if (unique.length===5 && unique[0]-unique[4]===4) straightHigh=unique[0];
+    if (unique.join(',')==='14,5,4,3,2') straightHigh=5;
+    if (flush && straightHigh===14) return [9,14];
+    if (flush && straightHigh) return [8,straightHigh];
+    if (groups[0].n===4) return [7,groups[0].v,groups[1].v];
+    if (groups[0].n===3 && groups[1].n===2) return [6,groups[0].v,groups[1].v];
+    if (flush) return [5,...vals];
+    if (straightHigh) return [4,straightHigh];
+    if (groups[0].n===3) return [3,groups[0].v,...groups.slice(1).map(g=>g.v).sort((a,b)=>b-a)];
+    if (groups[0].n===2 && groups[1].n===2) return [2,Math.max(groups[0].v,groups[1].v),Math.min(groups[0].v,groups[1].v),groups[2].v];
+    if (groups[0].n===2) return [1,groups[0].v,...groups.slice(1).map(g=>g.v).sort((a,b)=>b-a)];
+    return [0,...vals];
+  }
+
+  function evaluateBest(cards) {
+    let best = null;
+    for (let a=0;a<cards.length-4;a++)
+      for (let b=a+1;b<cards.length-3;b++)
+        for (let c=b+1;c<cards.length-2;c++)
+          for (let d=c+1;d<cards.length-1;d++)
+            for (let e=d+1;e<cards.length;e++) {
+              const score = evaluateFive([cards[a],cards[b],cards[c],cards[d],cards[e]]);
+              if (!best || compareHands(score,best)>0) best=score;
+            }
+    return best;
+  }
+
+  function compareHands(a,b) {
+    for (let i=0;i<Math.max(a.length,b.length);i++) {
+      const diff=(a[i]||0)-(b[i]||0);
+      if(diff) return diff;
+    }
+    return 0;
+  }
+
+  function describeHand(score) { return handNames[score[0]] || 'קלף גבוה'; }
+
+  function updatePokerHud() {
+    document.getElementById('oz-chips').textContent=ozChips;
+    document.getElementById('oz-pot').textContent=ozRevealed ? '0' : '200';
+    document.getElementById('oz-pot-center').textContent=ozRevealed ? '0' : '200';
+    const labels=['פלופ · 3 קלפים','טרן · 4 קלפים','ריבר · 5 קלפים','שואודאון'];
+    document.getElementById('oz-stage').textContent=labels[ozStage];
+    document.getElementById('oz-progress').style.width=['33%','58%','82%','100%'][ozStage];
+    document.getElementById('oz-deal-btn').textContent=['חשוף קלף רביעי','חשוף קלף חמישי','חשוף את היד של עוז','חלק יד חדשה'][ozStage];
+    document.getElementById('oz-fold-btn').disabled=ozRevealed;
+  }
+
   function ozNewHand() {
-    ozRevealed = false;
-    ozPlayer = [drawCard(), drawCard()];
-    ozDealer = [drawCard(), drawCard()];
-    ozBoard = [drawCard(), drawCard(), drawCard(), drawCard(), drawCard()];
-    renderCards('oz-player-cards', ozPlayer);
-    renderCards('oz-dealer-cards', ozDealer, true);
-    renderCards('oz-board-cards', ozBoard.slice(0,3));
-    document.getElementById('oz-status').textContent = 'לחץ "פתח קלפים" להשוואה מול עוז!';
-    document.getElementById('oz-deal-btn').textContent = 'פתח קלפים (Showdown)';
+    ozRevealed=false; ozStage=0;
+    ozPlayer=[drawCard(),drawCard()];
+    ozDealer=[drawCard(),drawCard()];
+    ozBoard=[drawCard(),drawCard(),drawCard(),drawCard(),drawCard()];
+    renderCards('oz-player-cards',ozPlayer);
+    renderCards('oz-dealer-cards',ozDealer,true);
+    renderCards('oz-board-cards',ozBoard.slice(0,3));
+    document.getElementById('oz-status').textContent='הפלופ פתוח. חשוף את הקלף הרביעי והחמישי ואז נראה מי לוקח את הקופה.';
+    updatePokerHud();
   }
 
   function initOz() {
-    ozChips = 1000;
-    document.getElementById('oz-chips').textContent = ozChips;
+    ozChips=1000;
     ozNewHand();
   }
 
   function ozFold() {
-    tone(200, 'sine', 0.1, 0.08);
-    ozChips = Math.max(0, ozChips - 100);
-    document.getElementById('oz-chips').textContent = ozChips;
-    ozNewHand();
+    if (ozRevealed) return;
+    ozChips=Math.max(0,ozChips-50);
+    document.getElementById('oz-status').textContent='פרשת מהיד. ירדו 50 ז׳יטונים — אפשר לחלק יד חדשה.';
+    ozRevealed=true; ozStage=3;
+    updatePokerHud();
+    document.getElementById('oz-deal-btn').textContent='חלק יד חדשה';
   }
 
   function ozDealOrShow() {
-    if (!ozRevealed) {
-      ozRevealed = true;
-      renderCards('oz-dealer-cards', ozDealer, false);
-      renderCards('oz-board-cards', ozBoard, false);
-      const pScore = Math.max(...ozPlayer.map(c=>c.val)) + ozPlayer.reduce((a,b)=>a+b.val,0) + (ozPlayer[0].r===ozPlayer[1].r?20:0);
-      const dScore = Math.max(...ozDealer.map(c=>c.val)) + ozDealer.reduce((a,b)=>a+b.val,0) + (ozDealer[0].r===ozDealer[1].r?20:0);
-      if (pScore >= dScore) {
-        ozChips += 500;
-        addScore(300, 'ניצחת את עוז בפוקר! +300');
-        document.getElementById('oz-status').textContent = 'ניצחת את היד! +500 ז\'יטונים 🎉';
-        tone(659, 'triangle', 0.2, 0.12);
+    if (ozRevealed) { ozNewHand(); return; }
+    if (ozStage===0) {
+      ozStage=1;
+      renderCards('oz-board-cards',ozBoard.slice(0,4));
+      document.getElementById('oz-status').textContent='הטרן נחשף. נשאר עוד קלף קהילה אחד.';
+      tone(430,'triangle',0.08,0.025);
+    } else if (ozStage===1) {
+      ozStage=2;
+      renderCards('oz-board-cards',ozBoard);
+      document.getElementById('oz-status').textContent='הריבר נחשף! לחץ עכשיו לחשיפת היד של עוז ולתוצאה.';
+      tone(500,'triangle',0.08,0.025);
+    } else if (ozStage===2) {
+      ozStage=3; ozRevealed=true;
+      renderCards('oz-dealer-cards',ozDealer,false);
+      const p=evaluateBest([...ozPlayer,...ozBoard]);
+      const d=evaluateBest([...ozDealer,...ozBoard]);
+      const cmp=compareHands(p,d);
+      if(cmp>0) {
+        ozChips+=200;
+        document.getElementById('oz-status').textContent='ניצחת! '+describeHand(p)+' מנצח את '+describeHand(d)+' · הקופה שלך: ‎+200 ◆';
+        addScore(300,'ניצחון בפוקר! +300 נקודות');
+        tone(660,'triangle',0.18,0.035);
+      } else if(cmp<0) {
+        ozChips=Math.max(0,ozChips-100);
+        document.getElementById('oz-status').textContent='עוז ניצח עם '+describeHand(d)+'. היד שלך: '+describeHand(p)+' · הפסדת 100 ◆';
+        tone(180,'sine',0.15,0.025);
       } else {
-        ozChips = Math.max(0, ozChips - 200);
-        document.getElementById('oz-status').textContent = 'עוז לקח את היד... נסה שוב!';
-        tone(180, 'sawtooth', 0.2, 0.1);
+        document.getElementById('oz-status').textContent='תיקו! לשניכם '+describeHand(p)+'. הקופה מתחלקת — אין שינוי בז׳יטונים.';
       }
-      document.getElementById('oz-chips').textContent = ozChips;
-      if (ozChips >= 1500) {
-        toast('עברת את הבית של עוז! ממשיכים לגדי!');
-        setTimeout(() => startRoom(2), 1200);
-      } else {
-        document.getElementById('oz-deal-btn').textContent = 'חלק יד חדשה';
+      if(ozChips>=1500) {
+        document.getElementById('oz-status').textContent+=' עברת את היעד — הדרך לגדי נפתחת!';
+        setTimeout(()=>startRoom(2),1800);
+      } else if(ozChips<=0) {
+        document.getElementById('oz-status').textContent+=' נגמרו הז׳יטונים. לחץ על חלק יד חדשה לקבלת ערימת פתיחה מחדש.';
       }
-    } else {
-      ozNewHand();
+      updatePokerHud();
     }
   }
 
