@@ -548,6 +548,22 @@
   @media(max-width:380px){.hero-art{height:126px}.adventure-art{height:116px}.card-art{height:48px}}
   @media(prefers-reduced-motion:reduce){.hero-art,.adventure-art{animation:none}}
 
+
+  /* Practical accessibility and responsive polish */
+  :focus-visible{outline:3px solid #fbbf24!important;outline-offset:3px!important}
+  button,[role="button"],a{touch-action:manipulation}
+  button{min-height:44px}
+  button:disabled{opacity:.58;cursor:not-allowed;filter:saturate(.45)}
+  p,h1,h2,h3,small,label,.poker-help,.poker-result{user-select:text;-webkit-user-select:text}
+  .poker-result{line-height:1.55}
+  .poker-help{font-size:clamp(13px,2.5vw,15px);line-height:1.6}
+  .poker-actions{gap:12px}
+  .poker-actions .btn{min-height:48px}
+  .cards-row{gap:clamp(5px,1.6vw,12px);flex-wrap:wrap}
+  .poker-card{flex:0 1 clamp(38px,10vw,64px);min-width:0}
+  @media(max-width:420px){.poker-heading{gap:8px;align-items:flex-start}.poker-info{gap:6px}.poker-info>div{min-width:0}.poker-info strong{font-size:clamp(14px,4vw,20px)}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -636,7 +652,7 @@
       </div>
     </div>
     <div class="poker-result" id="oz-status" aria-live="polite">קיבלת שני קלפים. חשוף את הקלפים הבאים כדי להגיע לשואודאון.</div>
-    <div class="poker-progress" aria-label="התקדמות היד"><span id="oz-progress" style="width:33%"></span></div>
+    <div class="poker-progress" role="progressbar" aria-label="התקדמות יד הפוקר" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33"><span id="oz-progress" style="width:33%"></span></div>
     <div class="poker-actions">
       <button class="btn poker-main-action" id="oz-deal-btn" onclick="ozDealOrShow()">חשוף קלף רביעי</button>
       <button class="btn btn-secondary" id="oz-fold-btn" onclick="ozFold()">פרוש מהיד · ‎−50 ◆</button>
@@ -852,7 +868,7 @@
   const suits = ['♠','♥','♦','♣'];
   const rankValue = Object.fromEntries(ranks.map((r,i)=>[r,i+2]));
   const handNames = ['קלף גבוה','זוג','שני זוגות','שלישייה','רצף','צבע','פול האוס','רביעייה','רצף צבע','רויאל פלאש'];
-  let ozChips = 1000, ozRevealed = false, ozPlayer = [], ozDealer = [], ozBoard = [], ozStage = 0;
+  let ozChips = 1200, ozRevealed = false, ozPlayer = [], ozDealer = [], ozBoard = [], ozStage = 0;
 
   function drawCard() {
     const r = ranks[Math.floor(Math.random()*ranks.length)];
@@ -920,6 +936,7 @@
     const labels=['פלופ · 3 קלפים','טרן · 4 קלפים','ריבר · 5 קלפים','שואודאון'];
     document.getElementById('oz-stage').textContent=labels[ozStage];
     document.getElementById('oz-progress').style.width=['33%','58%','82%','100%'][ozStage];
+    document.getElementById('oz-progress').setAttribute('aria-valuenow', [33,58,82,100][ozStage]);
     document.getElementById('oz-deal-btn').textContent=['חשוף קלף רביעי','חשוף קלף חמישי','חשוף את היד של עוז','חלק יד חדשה'][ozStage];
     document.getElementById('oz-fold-btn').disabled=ozRevealed;
   }
@@ -937,21 +954,21 @@
   }
 
   function initOz() {
-    ozChips=1000;
+    ozChips=1200;
     ozNewHand();
   }
 
   function ozFold() {
     if (ozRevealed) return;
-    ozChips=Math.max(0,ozChips-50);
-    document.getElementById('oz-status').textContent='פרשת מהיד. ירדו 50 ז׳יטונים — אפשר לחלק יד חדשה.';
+    ozChips=Math.max(0,ozChips-20);
+    document.getElementById('oz-status').textContent='פרשת מהיד. ירדו רק 20 ז׳יטונים — אפשר לחלק יד חדשה.';
     ozRevealed=true; ozStage=3;
     updatePokerHud();
     document.getElementById('oz-deal-btn').textContent='חלק יד חדשה';
   }
 
   function ozDealOrShow() {
-    if (ozRevealed) { ozNewHand(); return; }
+    if (ozRevealed) { if (ozChips<=0) { ozChips=500; document.getElementById('oz-status').textContent='קיבלת ערימת עידוד של 500 ז׳יטונים. ממשיכים!'; } ozNewHand(); return; }
     if (ozStage===0) {
       ozStage=1;
       renderCards('oz-board-cards',ozBoard.slice(0,4));
@@ -969,16 +986,17 @@
       const d=evaluateBest([...ozDealer,...ozBoard]);
       const cmp=compareHands(p,d);
       if(cmp>0) {
-        ozChips+=200;
-        document.getElementById('oz-status').textContent='ניצחת! '+describeHand(p)+' מנצח את '+describeHand(d)+' · הקופה שלך: ‎+200 ◆';
+        ozChips+=250;
+        document.getElementById('oz-status').textContent='ניצחת! '+describeHand(p)+' מנצח את '+describeHand(d)+' · הקופה שלך: ‎+250 ◆';
         addScore(300,'ניצחון בפוקר! +300 נקודות');
         tone(660,'triangle',0.18,0.035);
       } else if(cmp<0) {
-        ozChips=Math.max(0,ozChips-100);
-        document.getElementById('oz-status').textContent='עוז ניצח עם '+describeHand(d)+'. היד שלך: '+describeHand(p)+' · הפסדת 100 ◆';
+        ozChips=Math.max(0,ozChips-50);
+        document.getElementById('oz-status').textContent='עוז ניצח עם '+describeHand(d)+'. היד שלך: '+describeHand(p)+' · הפסדת רק 50 ◆';
         tone(180,'sine',0.15,0.025);
       } else {
-        document.getElementById('oz-status').textContent='תיקו! לשניכם '+describeHand(p)+'. הקופה מתחלקת — אין שינוי בז׳יטונים.';
+        ozChips+=50;
+        document.getElementById('oz-status').textContent='תיקו! לשניכם '+describeHand(p)+'. קיבלת 50 ז׳יטונים בונוס.';
       }
       if(ozChips>=1500) {
         document.getElementById('oz-status').textContent+=' עברת את היעד — הדרך לגדי נפתחת!';
