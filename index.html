@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>המסע של ליעד לתאילנד 🇹🇭</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap');
+
+  :root {
+    --bg-dark: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.94);
+    --accent-gold: #fbbf24;
+    --accent-pink: #ec4899;
+    --accent-teal: #14b8a6;
+    --accent-orange: #f97316;
+    --danger: #ef4444;
+    --success: #22c55e;
+    --text-light: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Rubik', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+
+  #app {
+    width: 100%;
+    max-width: 540px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: rgba(15, 23, 42, 0.9);
+    box-shadow: 0 0 50px rgba(0,0,0,0.65);
+  }
+
+  @media (min-width: 560px) {
+    #app {
+      min-height: 760px;
+      height: 760px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: rgba(15, 23, 42, 0.98);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    z-index: 20;
+  }
+
+  .stats { display: flex; gap: 10px; font-weight: 700; font-size: 14px; }
+  .stat-pill {
+    background: rgba(255,255,255,0.08);
+    padding: 5px 10px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .icon-btn {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .icon-btn:active { transform: scale(0.92); }
+
+  .screen {
+    flex: 1;
+    display: none;
+    flex-direction: column;
+    padding: 18px;
+    overflow-y: auto;
+    position: relative;
+  }
+  .screen.active { display: flex; }
+
+  .btn {
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange));
+    color: #0f172a;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 16px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.35);
+    width: 100%;
+    text-align: center;
+    transition: transform 0.12s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.12);
+    color: var(--text-light);
+    box-shadow: none;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .btn-whatsapp {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+    margin-top: 10px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(251, 191, 36, 0.16);
+    color: var(--accent-gold);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.15;
+    margin: 0 0 8px 0;
+    background: linear-gradient(to left, #fbbf24, #f472b6, #2dd4bf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .room-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .room-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 16px;
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .room-card:hover { border-color: var(--accent-gold); transform: translateY(-2px); }
+  .room-card .emoji { font-size: 28px; display: block; margin-bottom: 4px; }
+  .room-card .name { font-size: 14px; font-weight: 800; }
+  .room-card .sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  .hud-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.4);
+    padding: 10px 14px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  /* Poker (Oz) */
+  .poker-table {
+    background: radial-gradient(circle, #15803d 0%, #14532d 100%);
+    border: 6px solid #78350f;
+    border-radius: 24px;
+    padding: 16px 12px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .cards-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+  }
+  .card {
+    background: #f8fafc;
+    color: #0f172a;
+    width: 54px;
+    height: 76px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 900;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+  }
+  .card.red { color: #dc2626; }
+  .card.back {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    color: #fbbf24;
+    border: 2px solid white;
+  }
+
+  /* Music Memory (Gadi) */
+  .simon-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 18px 0;
+  }
+  .simon-pad {
+    height: 125px;
+    border-radius: 22px;
+    border: none;
+    font-size: 42px;
+    cursor: pointer;
+    opacity: 0.72;
+    transition: opacity 0.1s, transform 0.1s, filter 0.1s;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+  .simon-pad.lit, .simon-pad:active {
+    opacity: 1;
+    transform: scale(0.95);
+    filter: brightness(1.45);
+  }
+  #pad-0 { background: #ef4444; }
+  #pad-1 { background: #3b82f6; }
+  #pad-2 { background: #22c55e; }
+  #pad-3 { background: #eab308; }
+
+  /* Burger Memory (Erez) */
+  .burger-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .mem-card {
+    aspect-ratio: 1;
+    background: #1e293b;
+    border: 2px solid rgba(251, 191, 36, 0.35);
+    border-radius: 14px;
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .mem-card.flipped {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    transform: scale(1.03);
+  }
+  .mem-card.matched {
+    background: #dcfce7;
+    border-color: #22c55e;
+    opacity: 0.85;
+  }
+
+  /* Battleship (Adi - Boss) */
+  .bs-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .bs-cell {
+    aspect-ratio: 1;
+    background: #0c4a6e;
+    border: 2px solid #0284c7;
+    border-radius: 10px;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+  .bs-cell:active { transform: scale(0.9); }
+  .bs-cell.miss { background: #334155; border-color: #475569; }
+  .bs-cell.hit { background: #991b1b; border-color: #ef4444; }
+
+
+  /* Real-Time Arena Wrestling (Ben Makbula) */
+  .live-ring {
+    position: relative;
+    height: 235px;
+    background:
+      radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.14), rgba(15, 23, 42, 0.94) 72%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 36px);
+    border: 4px solid #ef4444;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 8px 0 10px 0;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
+    touch-action: none;
+  }
+  .ring-ropes {
+    position: absolute;
+    inset: 14px 10px;
+    border-top: 2px solid rgba(248, 250, 252, 0.25);
+    border-bottom: 2px solid rgba(248, 250, 252, 0.25);
+    pointer-events: none;
+  }
+  .ring-hud-mini {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px 0 10px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .hp-box { flex: 1; }
+  .hp-track {
+    height: 9px;
+    background: rgba(255,255,255,0.14);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 3px;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .hp-bar-liad { height: 100%; width: 100%; background: #22c55e; transition: width 0.12s; }
+  .hp-bar-ben  { height: 100%; width: 100%; background: #ef4444; transition: width 0.12s; }
+
+  .actor {
+    position: absolute;
+    bottom: 24px;
+    width: 68px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateX(-50%);
+    z-index: 4;
+    will-change: left, transform;
+  }
+  .actor-liad-body {
+    font-size: 40px;
+    line-height: 1;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
+  }
+  .actor-liad-body.guarding {
+    outline: 3px solid #38bdf8;
+    border-radius: 14px;
+    background: rgba(56, 189, 248, 0.22);
+  }
+  .actor-ben-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 0.92;
+    background: rgba(9, 9, 11, 0.85);
+    padding: 4px 8px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.65);
+  }
+  .ben-mini-hat { font-size: 18px; margin-bottom: -2px; }
+  .ben-mini-face { font-size: 26px; }
+  .ben-mini-tag {
+    font-size: 9px;
+    font-weight: 900;
+    color: #fbbf24;
+    white-space: nowrap;
+    margin-top: 1px;
+  }
+  .telegraph-ring {
+    position: absolute;
+    top: -18px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    display: none;
+    animation: pulseWarn 0.35s infinite alternate;
+  }
+  .telegraph-ring.active { display: block; }
+  @keyframes pulseWarn {
+    from { transform: scale(0.95); }
+    to { transform: scale(1.08); }
+  }
+  .impact-pop {
+    position: absolute;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 15px;
+    font-weight: 900;
+    color: #fbbf24;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+    pointer-events: none;
+    z-index: 8;
+    white-space: nowrap;
+  }
+
+  .arena-controls {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-top: 6px;
+  }
+  .ctrl-btn {
+    padding: 12px 4px;
+    border-radius: 13px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(30, 41, 59, 0.95);
+    color: #f8fafc;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+  }
+  .ctrl-btn:active, .ctrl-btn.held {
+    transform: scale(0.94);
+    border-color: var(--accent-gold);
+    background: rgba(251, 191, 36, 0.22);
+  }
+  .ctrl-strike {
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    color: #0f172a;
+    border: none;
+  }
+  .ctrl-block {
+    background: rgba(14, 165, 233, 0.25);
+    border-color: #38bdf8;
+  }
+
+  .story-box {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 20px;
+    margin: auto 0;
+    text-align: center;
+  }
+
+  #toast {
+    position: absolute;
+    top: 68px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.96);
+    color: var(--accent-gold);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 14px;
+    border: 1px solid var(--accent-gold);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 50;
+    white-space: nowrap;
+  }
+  #toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top-bar">
+    <div class="stats">
+      <div class="stat-pill">🏆 <span id="score-val">0</span></div>
+      <div class="stat-pill">🚪 <span id="room-label">לובי</span></div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="icon-btn" id="home-btn" title="תפריט ראשי">🏠</button>
+      <button class="icon-btn" id="sound-btn" title="סאונד">🔊</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- TITLE SCREEN -->
+  <div id="screen-title" class="screen active">
+    <div style="text-align:center; margin:auto 0;">
+      <div class="hero-badge">5 חדרים • פסקול חי לכל חדר • בוס אחרון</div>
+      <div style="font-size:62px; margin:6px 0;">🇹🇭🏠</div>
+      <h1 class="hero-title">המסע של ליעד לתאילנד</h1>
+      <p style="color:var(--text-muted); font-size:14px; margin:6px 0 14px 0; line-height:1.5;">
+        עבור את חמשת הבתים של החברים בדרך למטוס לתאילנד.<br>
+        הפעל סאונד — לכל חדר יש וייב משלו!
+      </p>
+
+      <div class="room-grid">
+        <div class="room-card" onclick="startRoom(1)">
+          <span class="emoji">🃏</span>
+          <div class="name">1. הבית של עוז</div>
+          <div class="sub">טקסס הולדם</div>
+        </div>
+        <div class="room-card" onclick="startRoom(2)">
+          <span class="emoji">🎹</span>
+          <div class="name">2. הבית של גדי</div>
+          <div class="sub">זיכרון מוזיקלי</div>
+        </div>
+        <div class="room-card" onclick="startRoom(3)">
+          <span class="emoji">🍔</span>
+          <div class="name">3. הבית של ארז</div>
+          <div class="sub">זיכרון המבורגרים</div>
+        </div>
+        <div class="room-card" onclick="startRoom(4)">
+          <span class="emoji">🤼</span>
+          <div class="name">4. החדר של בן מקבולה</div>
+          <div class="sub">קרב האבקות בזירה</div>
+        </div>
+        <div class="room-card" onclick="startRoom(5)" style="grid-column: span 2;">
+          <span class="emoji">🚢</span>
+          <div class="name">5. הבית של אדי</div>
+          <div class="sub">צוללות טקטי (בוס אחרון)</div>
+        </div>
+      </div>
+
+      <button class="btn" onclick="startRoom(1)">התחל את המסע בבית של עוז! 🚀</button>
+      <button class="btn btn-whatsapp" onclick="shareGameWhatsApp()">שתף את המשחק בוואטסאפ 📲</button>
+    </div>
+  </div>
+
+  <!-- ROOM 1: OZ (TEXAS HOLD'EM) -->
+  <div id="screen-room1" class="screen">
+    <div class="hud-bar">
+      <span>🃏 הבית של עוז • טקסס הולדם</span>
+      <span>ז'יטונים: <span id="oz-chips">1000</span></span>
+    </div>
+    <p style="font-size:13px; color:var(--text-muted); text-align:center; margin:0 0 8px 0;">
+      נצח סיבוב פוקר מול עוז (או הגע ל-1500 ז'יטונים) כדי להמשיך לבית של גדי.
+    </p>
+    <div class="poker-table">
+      <div style="font-size:12px; color:#bbf7d0;">היד של עוז</div>
+      <div class="cards-row" id="oz-dealer-cards"></div>
+      <div style="font-size:12px; color:#fbbf24; margin-top:6px;">קלפי קהילה (שולחן)</div>
+      <div class="cards-row" id="oz-board-cards"></div>
+      <div style="font-size:12px; color:#bbf7d0; margin-top:6px;">היד של ליעד</div>
+      <div class="cards-row" id="oz-player-cards"></div>
+    </div>
+    <div id="oz-status" style="text-align:center; font-weight:800; color:var(--accent-gold); margin-bottom:10px; min-height:22px;"></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <button class="btn" id="oz-deal-btn" onclick="ozDealOrShow()">פתח קלפים / חלק יד</button>
+      <button class="btn btn-secondary" onclick="ozFold()">קפל (יד חדשה)</button>
+    </div>
+  </div>
+
+  <!-- ROOM 2: GADI (MUSIC MEMORY) -->
+  <div id="screen-room2" class="screen">
+    <div class="hud-bar">
+      <span>🎹 הבית של גדי • זיכרון מוזיקלי</span>
+      <span>שלב: <span id="gadi-lvl">0</span>/4</span>
+    </div>
+    <p id="gadi-status" style="text-align:center; font-weight:700; color:var(--accent-gold); margin:4px 0 8px 0;">
+      לחץ "נגן רצף" וחזור על התווים בדיוק!
+    </p>
+    <div class="simon-grid">
+      <button class="simon-pad" id="pad-0" onclick="gadiPress(0)">🥁</button>
+      <button class="simon-pad" id="pad-1" onclick="gadiPress(1)">🎸</button>
+      <button class="simon-pad" id="pad-2" onclick="gadiPress(2)">🎹</button>
+      <button class="simon-pad" id="pad-3" onclick="gadiPress(3)">🎺</button>
+    </div>
+    <button class="btn" id="gadi-start-btn" onclick="gadiStart()">נגן רצף 🎶</button>
+  </div>
+
+  <!-- ROOM 3: EREZ (BURGER MEMORY) -->
+  <div id="screen-room3" class="screen">
+    <div class="hud-bar">
+      <span>🍔 הבית של ארז • זיכרון המבורגרים</span>
+      <span>זוגות: <span id="erez-pairs">0</span>/8</span>
+    </div>
+    <p style="text-align:center; font-size:13px; color:var(--text-muted); margin:0 0 6px 0;">
+      מצא את כל 8 זוגות ההמבורגרים והתוספות כדי לפתוח את הדלת לבוס האחרון!
+    </p>
+    <div class="burger-grid" id="erez-grid"></div>
+    <button class="btn btn-secondary" style="margin-top:8px;" onclick="initErez()">ערבב מחדש 🔄</button>
+  </div>
+
+  <!-- ROOM 4: BEN MAKBULA (REAL-TIME ARENA) -->
+  <div id="screen-room4" class="screen">
+    <div class="hud-bar">
+      <span>🤼 החדר של בן מקבולה • זירה חיה</span>
+      <span>סטמינה: <span id="liad-stamina">100</span>%</span>
+    </div>
+    <p style="text-align:center; font-size:12px; color:var(--text-muted); margin:0 0 4px 0;">
+      זוז שמאלה/ימינה (או חצים/A-D), התחמק מהסתערות של בן, חסום או תן התנגשות/הטלה בטווח קרוב!
+    </p>
+
+    <div class="live-ring" id="ben-ring">
+      <div class="ring-ropes"></div>
+      <div class="ring-hud-mini">
+        <div class="hp-box">
+          <div style="display:flex; justify-content:space-between; color:#4ade80;">
+            <span>ליעד</span><span id="liad-hp-num">100</span>
+          </div>
+          <div class="hp-track"><div class="hp-bar-liad" id="liad-hp-fill"></div></div>
+        </div>
+        <div class="hp-box">
+          <div style="display:flex; justify-content:space-between; color:#f87171;">
+            <span>בן מקבולה</span><span id="ben-hp-num">100</span>
+          </div>
+          <div class="hp-track"><div class="hp-bar-ben" id="ben-hp-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="impact-pop" id="ben-callouts">התקרב לבן ותקוף!</div>
+
+      <div class="actor" id="actor-liad" style="left:22%;">
+        <div class="actor-liad-body" id="liad-sprite">🏃‍♂️</div>
+      </div>
+
+      <div class="actor" id="actor-ben" style="left:78%;">
+        <div class="telegraph-ring" id="ben-warn">⚠️ מסתער!</div>
+        <div class="actor-ben-body" id="ben-sprite">
+          <div class="ben-mini-hat">🎩</div>
+          <div class="ben-mini-face">🧔🏻</div>
+          <div class="ben-mini-tag">חליפה • ציצית</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arena-controls">
+      <button class="ctrl-btn" id="btn-move-left">◀ שמאלה</button>
+      <button class="ctrl-btn" id="btn-move-right">ימינה ▶</button>
+      <button class="ctrl-btn ctrl-block" id="btn-guard">🛡️ הגנה</button>
+      <button class="ctrl-btn ctrl-strike" id="btn-tackle">🤼 הטלה!</button>
+    </div>
+
+    <button class="btn btn-secondary" style="margin-top:10px;" onclick="initBen()">אפס זירה 🔄</button>
+  </div>
+
+  <!-- ROOM 5: ADI (BATTLESHIP BOSS) -->
+  <div id="screen-room5" class="screen">
+    <div class="hud-bar">
+      <span>🚢 הבית של אדי • בוס אחרון (צוללות)</span>
+      <span>פגיעות: <span id="adi-hits">0</span>/4 | טילים: <span id="adi-ammo">16</span></span>
+    </div>
+    <p style="text-align:center; font-size:13px; color:var(--text-muted); margin:0 0 6px 0;">
+      אדי החביא צוללת/ספינה של 4 משבצות בלוח. תטביע אותו ותטיס את ליעד לתאילנד!
+    </p>
+    <div class="bs-grid" id="adi-grid"></div>
+    <div id="adi-status" style="text-align:center; font-weight:800; color:var(--accent-gold); margin-top:8px;">בחר משבצת לשיגור טיל!</div>
+    <button class="btn btn-secondary" style="margin-top:10px;" onclick="initAdi()">אפס לוח צוללות 🔄</button>
+  </div>
+
+  <!-- END SCREEN -->
+  <div id="screen-end" class="screen">
+    <div class="story-box">
+      <div style="font-size:70px; margin-bottom:6px;">🇹🇭✈️🔥</div>
+      <h2 style="margin:0 0 10px 0; color:var(--accent-gold); font-size:26px;">ליעד הגיע לתאילנד!</h2>
+      <p id="end-text" style="font-size:16px; line-height:1.6; color:#f1f5f9; margin-bottom:14px;">
+        אחרי שניצח את עוז בפוקר, שרד את החפירות המוזיקליות של גדי, בלע את ההמבורגרים של ארז, הפיל את בן מקבולה בזירה והטביע את אדי כמו אפס — ליעד נחת בתאילנד, זרק את הבגדים הצידה והלך לעשות חיים כאילו אין מחר. שיאכלו ת'לב!
+      </p>
+      <div style="background:rgba(255,255,255,0.08); padding:12px; border-radius:14px; margin-bottom:16px;">
+        <div style="font-size:13px; color:var(--text-muted);">ניקוד סופי</div>
+        <div style="font-size:34px; font-weight:900; color:var(--accent-gold);" id="end-score">0</div>
+      </div>
+      <button class="btn btn-whatsapp" onclick="shareWhatsApp()">שתף תוצאה בוואטסאפ 📲</button>
+      <button class="btn" style="margin-top:10px;" onclick="resetAll()">שחק שוב מהתחלה 🔁</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // --- SOUND ENGINE ---
+  let audioCtx = null;
+  let soundOn = true;
+  let bgTimer = null;
+  let currentRoom = 0;
+
+  function initAudio() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function tone(freq, type='triangle', dur=0.12, vol=0.1) {
+    if (!soundOn || !audioCtx) return;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    g.gain.setValueAtTime(vol, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  }
+
+  function startRoomMusic(room) {
+    if (bgTimer) { clearInterval(bgTimer); bgTimer = null; }
+    if (!soundOn) return;
+    const melodies = {
+      1: [220, 261, 329, 293, 246, 329, 392, 329], // Oz poker lounge
+      2: [293, 329, 392, 440, 523, 440, 392, 329], // Gadi studio groove
+      3: [196, 246, 293, 349, 293, 246, 220, 261], // Erez diner vibe
+      4: [196, 196, 293, 196, 233, 293, 349, 261], // Ben Makbula wrestling
+      5: [146, 146, 220, 146, 174, 174, 261, 196]  // Adi boss tension
+    };
+    const m = melodies[room] || melodies[1];
+    let idx = 0;
+    bgTimer = setInterval(() => {
+      if (!soundOn || !audioCtx) return;
+      tone(m[idx % m.length], room === 5 ? 'sawtooth' : 'triangle', 0.14, 0.025);
+      idx++;
+    }, room >= 4 ? 250 : 340);
+  }
+
+  document.getElementById('sound-btn').onclick = () => {
+    soundOn = !soundOn;
+    document.getElementById('sound-btn').textContent = soundOn ? '🔊' : '🔇';
+    if (!soundOn && bgTimer) { clearInterval(bgTimer); bgTimer = null; }
+    else if (soundOn && currentRoom >= 1 && currentRoom <= 5) startRoomMusic(currentRoom);
+  };
+
+  document.getElementById('home-btn').onclick = () => {
+    stopBenLoop();
+    if (bgTimer) { clearInterval(bgTimer); bgTimer = null; }
+    currentRoom = 0;
+    document.getElementById('room-label').textContent = 'לובי';
+    showScreen('screen-title');
+  };
+
+  let score = 0;
+  function addScore(pts, msg) {
+    score += pts;
+    document.getElementById('score-val').textContent = score;
+    if (msg) toast(msg);
+  }
+
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1400);
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  const roomNames = { 1: 'עוז', 2: 'גדי', 3: 'ארז', 4: 'בן מקבולה', 5: 'אדי (בוס)' };
+
+  function startRoom(num) {
+    stopBenLoop();
+    initAudio();
+    tone(440, 'triangle', 0.08, 0.1);
+    currentRoom = num;
+    document.getElementById('room-label').textContent = roomNames[num];
+    showScreen('screen-room' + num);
+    startRoomMusic(num);
+    if (num === 1) initOz();
+    if (num === 2) initGadi();
+    if (num === 3) initErez();
+    if (num === 4) initBen();
+    if (num === 5) initAdi();
+  }
+
+  // --- ROOM 1: OZ (TEXAS HOLD'EM) ---
+  const ranks = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+  const suits = ['♠','♥','♦','♣'];
+  let ozChips = 1000, ozRevealed = false, ozPlayer = [], ozDealer = [], ozBoard = [];
+
+  function drawCard() {
+    const r = ranks[Math.floor(Math.random()*ranks.length)];
+    const s = suits[Math.floor(Math.random()*suits.length)];
+    return { r, s, val: ranks.indexOf(r) + 2, red: s === '♥' || s === '♦' };
+  }
+
+  function renderCards(elId, cards, hideAll=false) {
+    const el = document.getElementById(elId);
+    el.innerHTML = cards.map(c => {
+      if (hideAll) return `<div class="card back">?</div>`;
+      return `<div class="card ${c.red?'red':''}">${c.r}<span>${c.s}</span></div>`;
+    }).join('');
+  }
+
+  function ozNewHand() {
+    ozRevealed = false;
+    ozPlayer = [drawCard(), drawCard()];
+    ozDealer = [drawCard(), drawCard()];
+    ozBoard = [drawCard(), drawCard(), drawCard(), drawCard(), drawCard()];
+    renderCards('oz-player-cards', ozPlayer);
+    renderCards('oz-dealer-cards', ozDealer, true);
+    renderCards('oz-board-cards', ozBoard.slice(0,3));
+    document.getElementById('oz-status').textContent = 'לחץ "פתח קלפים" להשוואה מול עוז!';
+    document.getElementById('oz-deal-btn').textContent = 'פתח קלפים (Showdown)';
+  }
+
+  function initOz() {
+    ozChips = 1000;
+    document.getElementById('oz-chips').textContent = ozChips;
+    ozNewHand();
+  }
+
+  function ozFold() {
+    tone(200, 'sine', 0.1, 0.08);
+    ozChips = Math.max(0, ozChips - 100);
+    document.getElementById('oz-chips').textContent = ozChips;
+    ozNewHand();
+  }
+
+  function ozDealOrShow() {
+    if (!ozRevealed) {
+      ozRevealed = true;
+      renderCards('oz-dealer-cards', ozDealer, false);
+      renderCards('oz-board-cards', ozBoard, false);
+      const pScore = Math.max(...ozPlayer.map(c=>c.val)) + ozPlayer.reduce((a,b)=>a+b.val,0) + (ozPlayer[0].r===ozPlayer[1].r?20:0);
+      const dScore = Math.max(...ozDealer.map(c=>c.val)) + ozDealer.reduce((a,b)=>a+b.val,0) + (ozDealer[0].r===ozDealer[1].r?20:0);
+      if (pScore >= dScore) {
+        ozChips += 500;
+        addScore(300, 'ניצחת את עוז בפוקר! +300');
+        document.getElementById('oz-status').textContent = 'ניצחת את היד! +500 ז\'יטונים 🎉';
+        tone(659, 'triangle', 0.2, 0.12);
+      } else {
+        ozChips = Math.max(0, ozChips - 200);
+        document.getElementById('oz-status').textContent = 'עוז לקח את היד... נסה שוב!';
+        tone(180, 'sawtooth', 0.2, 0.1);
+      }
+      document.getElementById('oz-chips').textContent = ozChips;
+      if (ozChips >= 1500) {
+        toast('עברת את הבית של עוז! ממשיכים לגדי!');
+        setTimeout(() => startRoom(2), 1200);
+      } else {
+        document.getElementById('oz-deal-btn').textContent = 'חלק יד חדשה';
+      }
+    } else {
+      ozNewHand();
+    }
+  }
+
+  // --- ROOM 2: GADI (MUSIC MEMORY) ---
+  let gadiSeq = [], gadiInput = [], gadiPlaying = false;
+  const gadiNotes = [261.6, 329.6, 392.0, 523.2];
+
+  function initGadi() {
+    gadiSeq = [];
+    gadiInput = [];
+    gadiPlaying = false;
+    document.getElementById('gadi-lvl').textContent = 0;
+    document.getElementById('gadi-status').textContent = 'לחץ "נגן רצף" כדי להתחיל!';
+  }
+
+  function gadiFlash(pad) {
+    const el = document.getElementById('pad-' + pad);
+    el.classList.add('lit');
+    tone(gadiNotes[pad], 'triangle', 0.25, 0.14);
+    setTimeout(() => el.classList.remove('lit'), 320);
+  }
+
+  function gadiNextRound() {
+    gadiInput = [];
+    gadiSeq.push(Math.floor(Math.random()*4));
+    document.getElementById('gadi-lvl').textContent = gadiSeq.length;
+    document.getElementById('gadi-status').textContent = 'הקשב לגדי...';
+    gadiPlaying = true;
+    gadiSeq.forEach((p, i) => {
+      setTimeout(() => {
+        gadiFlash(p);
+        if (i === gadiSeq.length - 1) {
+          setTimeout(() => {
+            gadiPlaying = false;
+            document.getElementById('gadi-status').textContent = 'עכשיו תורך לנגן!';
+          }, 380);
+        }
+      }, 550 * (i + 1));
+    });
+  }
+
+  function gadiStart() {
+    if (gadiPlaying) return;
+    gadiSeq = [];
+    gadiNextRound();
+  }
+
+  function gadiPress(pad) {
+    if (gadiPlaying || gadiSeq.length === 0) return;
+    gadiFlash(pad);
+    gadiInput.push(pad);
+    const idx = gadiInput.length - 1;
+    if (gadiInput[idx] !== gadiSeq[idx]) {
+      tone(150, 'sawtooth', 0.3, 0.14);
+      document.getElementById('gadi-status').textContent = 'טעות! לחץ "נגן רצף" לנסות שוב.';
+      gadiSeq = [];
+      return;
+    }
+    if (gadiInput.length === gadiSeq.length) {
+      addScore(200, 'בול על התו! +200');
+      if (gadiSeq.length >= 4) {
+        toast('עברת את הבית של גדי! יאללה לארז!');
+        setTimeout(() => startRoom(3), 1200);
+      } else {
+        setTimeout(gadiNextRound, 700);
+      }
+    }
+  }
+
+  // --- ROOM 3: EREZ (BURGER MEMORY) ---
+  let erezFlipped = [], erezMatched = 0, erezLock = false;
+
+  function initErez() {
+    const items = ['🍔','🍟','🥓','🧀','🥤','🧅','🥬','🌶️'];
+    const deck = [...items, ...items].sort(() => Math.random() - 0.5);
+    const grid = document.getElementById('erez-grid');
+    grid.innerHTML = '';
+    erezFlipped = []; erezMatched = 0; erezLock = false;
+    document.getElementById('erez-pairs').textContent = 0;
+
+    deck.forEach((em) => {
+      const card = document.createElement('div');
+      card.className = 'mem-card';
+      card.dataset.val = em;
+      card.textContent = '❓';
+      card.onclick = () => {
+        if (erezLock || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+        tone(420, 'sine', 0.07, 0.08);
+        card.classList.add('flipped');
+        card.textContent = em;
+        erezFlipped.push(card);
+        if (erezFlipped.length === 2) {
+          erezLock = true;
+          const [a, b] = erezFlipped;
+          if (a.dataset.val === b.dataset.val) {
+            a.classList.add('matched'); b.classList.add('matched');
+            erezMatched++;
+            document.getElementById('erez-pairs').textContent = erezMatched;
+            addScore(150, 'זוג טעים! +150');
+            erezFlipped = []; erezLock = false;
+            if (erezMatched === 8) {
+              toast('חיסלת את כל ההמבורגרים! עוברים לזירה של בן מקבולה!');
+              setTimeout(() => startRoom(4), 1200);
+            }
+          } else {
+            setTimeout(() => {
+              a.classList.remove('flipped'); b.classList.remove('flipped');
+              a.textContent = '❓'; b.textContent = '❓';
+              erezFlipped = []; erezLock = false;
+            }, 650);
+          }
+        }
+      };
+      grid.appendChild(card);
+    });
+  }
+
+  // --- ROOM 4: BEN MAKBULA (REAL-TIME ARENA) ---
+  let benArena = {
+    raf: null,
+    lastTs: 0,
+    liadX: 22,
+    benX: 78,
+    liadHP: 100,
+    benHP: 100,
+    stamina: 100,
+    moveLeft: false,
+    moveRight: false,
+    guarding: false,
+    tackleCooldown: 0,
+    tackleActive: 0,
+    benState: 'stalk', // 'stalk' | 'windup' | 'lunge' | 'stunned'
+    benTimer: 0,
+    benDir: -1,
+    active: false
+  };
+
+  function stopBenLoop() {
+    benArena.active = false;
+    if (benArena.raf) {
+      cancelAnimationFrame(benArena.raf);
+      benArena.raf = null;
+    }
+  }
+
+  function setBenBanner(txt) {
+    const el = document.getElementById('ben-callouts');
+    if (el) el.textContent = txt;
+  }
+
+  function syncBenDOM() {
+    const lEl = document.getElementById('actor-liad');
+    const bEl = document.getElementById('actor-ben');
+    const lSpr = document.getElementById('liad-sprite');
+    const warn = document.getElementById('ben-warn');
+    if (!lEl || !bEl) return;
+
+    lEl.style.left = benArena.liadX + '%';
+    bEl.style.left = benArena.benX + '%';
+
+    const faceScale = benArena.benX < benArena.liadX ? -1 : 1;
+    bEl.style.transform = `translateX(-50%) scaleX(${faceScale})`;
+    document.getElementById('ben-sprite').style.transform = `scaleX(${faceScale})`;
+
+    lSpr.classList.toggle('guarding', benArena.guarding);
+    warn.classList.toggle('active', benArena.benState === 'windup');
+
+    document.getElementById('liad-hp-num').textContent = Math.max(0, Math.round(benArena.liadHP));
+    document.getElementById('ben-hp-num').textContent = Math.max(0, Math.round(benArena.benHP));
+    document.getElementById('liad-hp-fill').style.width = Math.max(0, benArena.liadHP) + '%';
+    document.getElementById('ben-hp-fill').style.width = Math.max(0, benArena.benHP) + '%';
+    document.getElementById('liad-stamina').textContent = Math.max(0, Math.round(benArena.stamina));
+  }
+
+  function triggerLiadTackle() {
+    if (!benArena.active || benArena.benHP <= 0 || benArena.liadHP <= 0) return;
+    if (benArena.tackleCooldown > 0 || benArena.stamina < 22) {
+      setBenBanner('אין מספיק סטמינה או שהטלה בטעינה!');
+      return;
+    }
+    benArena.stamina = Math.max(0, benArena.stamina - 22);
+    benArena.tackleCooldown = 0.55;
+    benArena.tackleActive = 0.22;
+    const dir = benArena.benX >= benArena.liadX ? 1 : -1;
+    benArena.liadX = Math.min(90, Math.max(10, benArena.liadX + dir * 11));
+    tone(390, 'square', 0.11, 0.11);
+
+    const dist = Math.abs(benArena.benX - benArena.liadX);
+    if (dist <= 16) {
+      const counterBonus = benArena.benState === 'windup' || benArena.benState === 'lunge' ? 10 : 0;
+      const dmg = 18 + counterBonus;
+      benArena.benHP = Math.max(0, benArena.benHP - dmg);
+      benArena.benX = Math.min(92, Math.max(8, benArena.benX + dir * 14));
+      benArena.benState = 'stunned';
+      benArena.benTimer = 0.65;
+      tone(620, 'triangle', 0.18, 0.14);
+      addScore(110, counterBonus ? `קאונטר חזק על בן! -${dmg}` : `הטלה בזירה! -${dmg}`);
+      setBenBanner(counterBonus ? `קאונטר קטלני! -${dmg} לבן` : `הטלת את בן! -${dmg}`);
+      if (benArena.benHP <= 0) {
+        stopBenLoop();
+        toast('הפלת את בן מקבולה בזירה! עוברים לבוס אדי! 🚢');
+        setTimeout(() => startRoom(5), 1100);
+      }
+    } else {
+      setBenBanner('הטלה באוויר — התקרב יותר לבן!');
+    }
+    syncBenDOM();
+  }
+
+  function stepBenArena(ts) {
+    if (!benArena.active || currentRoom !== 4) return;
+    if (!benArena.lastTs) benArena.lastTs = ts;
+    const dt = Math.min(0.05, (ts - benArena.lastTs) / 1000);
+    benArena.lastTs = ts;
+
+    if (benArena.tackleCooldown > 0) benArena.tackleCooldown = Math.max(0, benArena.tackleCooldown - dt);
+    if (benArena.tackleActive > 0) benArena.tackleActive = Math.max(0, benArena.tackleActive - dt);
+
+    const speed = benArena.guarding ? 26 : 46;
+    if (benArena.moveLeft) benArena.liadX -= speed * dt;
+    if (benArena.moveRight) benArena.liadX += speed * dt;
+    benArena.liadX = Math.min(90, Math.max(10, benArena.liadX));
+
+    if (!benArena.guarding) {
+      benArena.stamina = Math.min(100, benArena.stamina + 24 * dt);
+    } else {
+      benArena.stamina = Math.max(0, benArena.stamina - 16 * dt);
+      if (benArena.stamina <= 0) benArena.guarding = false;
+    }
+
+    benArena.benTimer -= dt;
+    if (benArena.benState === 'stalk') {
+      const toLiad = benArena.liadX > benArena.benX ? 1 : -1;
+      benArena.benX += toLiad * 24 * dt;
+      if (benArena.benTimer <= 0) {
+        benArena.benState = 'windup';
+        benArena.benTimer = 0.52;
+        benArena.benDir = benArena.liadX >= benArena.benX ? 1 : -1;
+        setBenBanner('בן מרים את החליפה — זוז הצידה או חסום!');
+      }
+    } else if (benArena.benState === 'windup') {
+      if (benArena.benTimer <= 0) {
+        benArena.benState = 'lunge';
+        benArena.benTimer = 0.34;
+        tone(210, 'sawtooth', 0.14, 0.11);
+      }
+    } else if (benArena.benState === 'lunge') {
+      benArena.benX = Math.min(92, Math.max(8, benArena.benX + benArena.benDir * 82 * dt));
+      if (Math.abs(benArena.benX - benArena.liadX) <= 13 && benArena.tackleActive <= 0) {
+        if (benArena.guarding) {
+          benArena.benX = Math.min(92, Math.max(8, benArena.benX - benArena.benDir * 12));
+          benArena.benState = 'stunned';
+          benArena.benTimer = 0.55;
+          tone(330, 'triangle', 0.12, 0.1);
+          setBenBanner('חסמת את ההסתערות של בן! תקוף עכשיו!');
+        } else {
+          benArena.liadHP = Math.max(0, benArena.liadHP - 16);
+          benArena.benState = 'stalk';
+          benArena.benTimer = 1.1;
+          tone(135, 'sawtooth', 0.18, 0.12);
+          setBenBanner('בן פגע בליעד! (-16 חיים)');
+          if (benArena.liadHP <= 0) {
+            stopBenLoop();
+            setBenBanner('בן הפיל את ליעד! לחץ "אפס זירה" לנסות שוב.');
+          }
+        }
+      } else if (benArena.benTimer <= 0) {
+        benArena.benState = 'stalk';
+        benArena.benTimer = 1.05;
+      }
+    } else if (benArena.benState === 'stunned') {
+      if (benArena.benTimer <= 0) {
+        benArena.benState = 'stalk';
+        benArena.benTimer = 0.95;
+      }
+    }
+
+    syncBenDOM();
+    if (benArena.active && benArena.benHP > 0 && benArena.liadHP > 0) {
+      benArena.raf = requestAnimationFrame(stepBenArena);
+    }
+  }
+
+  function initBen() {
+    stopBenLoop();
+    benArena.liadX = 22;
+    benArena.benX = 78;
+    benArena.liadHP = 100;
+    benArena.benHP = 100;
+    benArena.stamina = 100;
+    benArena.moveLeft = false;
+    benArena.moveRight = false;
+    benArena.guarding = false;
+    benArena.tackleCooldown = 0;
+    benArena.tackleActive = 0;
+    benArena.benState = 'stalk';
+    benArena.benTimer = 1.0;
+    benArena.lastTs = 0;
+    benArena.active = true;
+    setBenBanner('קרב אמיתי בזירה התחיל! זוז, חסום או תן הטלה!');
+    syncBenDOM();
+    benArena.raf = requestAnimationFrame(stepBenArena);
+  }
+
+  // Bind hold controls for Ben arena
+  function bindHold(id, onDown, onUp) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const start = (e) => { e.preventDefault(); initAudio(); el.classList.add('held'); onDown(); };
+    const end = (e) => { e.preventDefault(); el.classList.remove('held'); onUp(); };
+    el.addEventListener('pointerdown', start);
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointerleave', end);
+    el.addEventListener('pointercancel', end);
+  }
+
+  bindHold('btn-move-left', () => { benArena.moveLeft = true; }, () => { benArena.moveLeft = false; });
+  bindHold('btn-move-right', () => { benArena.moveRight = true; }, () => { benArena.moveRight = false; });
+  bindHold('btn-guard', () => { benArena.guarding = true; }, () => { benArena.guarding = false; });
+  document.getElementById('btn-tackle').addEventListener('click', () => { initAudio(); triggerLiadTackle(); });
+
+  window.addEventListener('keydown', (e) => {
+    if (currentRoom !== 4) return;
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') benArena.moveLeft = true;
+    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') benArena.moveRight = true;
+    if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S' || e.key === 'Shift') benArena.guarding = true;
+    if (e.key === ' ' || e.key === 'Enter' || e.key === 'f' || e.key === 'F') {
+      e.preventDefault();
+      initAudio();
+      triggerLiadTackle();
+    }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') benArena.moveLeft = false;
+    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') benArena.moveRight = false;
+    if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S' || e.key === 'Shift') benArena.guarding = false;
+  });
+
+  // --- ROOM 5: ADI (BATTLESHIP BOSS) ---
+  let adiShip = new Set(), adiHits = 0, adiAmmo = 16;
+
+  function initAdi() {
+    adiShip = new Set();
+    adiHits = 0;
+    adiAmmo = 16;
+    const horiz = Math.random() < 0.5;
+    if (horiz) {
+      const r = Math.floor(Math.random()*5);
+      const c = Math.floor(Math.random()*2);
+      for (let i=0; i<4; i++) adiShip.add(r*5 + (c+i));
+    } else {
+      const r = Math.floor(Math.random()*2);
+      const c = Math.floor(Math.random()*5);
+      for (let i=0; i<4; i++) adiShip.add((r+i)*5 + c);
+    }
+    document.getElementById('adi-hits').textContent = 0;
+    document.getElementById('adi-ammo').textContent = adiAmmo;
+    document.getElementById('adi-status').textContent = 'בחר משבצת לשיגור טיל!';
+    const grid = document.getElementById('adi-grid');
+    grid.innerHTML = '';
+    for (let i=0; i<25; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'bs-cell';
+      cell.textContent = '🌊';
+      cell.onclick = () => {
+        if (cell.classList.contains('hit') || cell.classList.contains('miss') || adiAmmo <= 0) return;
+        adiAmmo--;
+        document.getElementById('adi-ammo').textContent = adiAmmo;
+        if (adiShip.has(i)) {
+          cell.classList.add('hit');
+          cell.textContent = '💥';
+          adiHits++;
+          document.getElementById('adi-hits').textContent = adiHits;
+          addScore(250, 'פגיעה בול באדי! 💥');
+          tone(520, 'square', 0.16, 0.12);
+          if (adiHits === 4) {
+            document.getElementById('adi-status').textContent = 'הטבעת את אדי! טסים לתאילנד! 🇹🇭';
+            setTimeout(() => showEnd(), 1200);
+          }
+        } else {
+          cell.classList.add('miss');
+          cell.textContent = '💨';
+          tone(180, 'sine', 0.1, 0.08);
+          if (adiAmmo === 0 && adiHits < 4) {
+            document.getElementById('adi-status').textContent = 'נגמרו הטילים! לחץ לאפס לוח ולנסות שוב.';
+          }
+        }
+      };
+      grid.appendChild(cell);
+    }
+  }
+
+  function showEnd() {
+    stopBenLoop();
+    if (bgTimer) { clearInterval(bgTimer); bgTimer = null; }
+    document.getElementById('end-score').textContent = score;
+    document.getElementById('room-label').textContent = 'תאילנד!';
+    showScreen('screen-end');
+  }
+
+  function resetAll() {
+    score = 0;
+    document.getElementById('score-val').textContent = 0;
+    startRoom(1);
+  }
+
+  window.shareGameWhatsApp = () => {
+    initAudio();
+    tone(523, 'triangle', 0.08, 0.1);
+    const isWeb = window.location.protocol.startsWith('http');
+    const linkPart = isWeb ? `\n${window.location.href}` : '';
+    const msg = `בואו לשחק ב"המסע של ליעד לתאילנד"! 🇹🇭✈️\n5 חדרים: עוז (פוקר), גדי (מוזיקה), ארז (המבורגרים), בן מקבולה (האבקות) ואדי (צוללות).\nנראה אתכם מגיעים לתאילנד!${linkPart}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+  };
+
+  window.shareWhatsApp = () => {
+    const msg = `סיימתי את "המסע של ליעד לתאילנד"! 🇹🇭\nעברתי את עוז, גדי, ארז, ניצחתי את בן מקבולה בזירה והטבעתי את אדי!\nניקוד סופי: ${score}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+  };
+</script>
+</body>
+</html>
