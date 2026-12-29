@@ -565,25 +565,30 @@
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 
-/* LIVE ROOM UPGRADE */
-.hero-art,.adventure-art,.card-art{background-size:cover!important;background-position:center!important;isolation:isolate}
-.hero-art:after,.adventure-art:after,.card-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(2,8,18,.42),rgba(2,8,18,.04) 65%);pointer-events:none}
-.hero-art{height:190px;border-radius:24px;box-shadow:0 18px 45px #0009, inset 0 0 0 1px #ffffff35}
-.card-art{height:82px;border-radius:13px;filter:saturate(1.12)}
-.adventure-art{height:180px;border-radius:20px}
-.room-card{padding:10px 8px 13px;transition:transform .2s,box-shadow .2s}
-.room-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px #0008,0 0 0 1px #e9bd6b66}
-.room-card .name{font-size:14px}.room-card .sub{font-size:11px}
-.poker-screen{background:linear-gradient(180deg,rgba(4,15,18,.3),#07120f 65%),url('https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=1200&q=85') center/cover fixed}
-.table-felt{min-height:310px}
-.screen#screen-room2{background:linear-gradient(180deg,rgba(5,9,25,.45),#080d1c 65%),url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=85') center/cover}
-.screen#screen-room3{background:linear-gradient(180deg,rgba(24,10,3,.35),#120b08 70%),url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85') center/cover}
-.screen#screen-room4{background:linear-gradient(180deg,rgba(8,8,15,.38),#080a12 72%),url('https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1200&q=85') center/cover}
-.screen#screen-room5{background:linear-gradient(180deg,rgba(2,12,23,.38),#06111d 72%),url('https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?auto=format&fit=crop&w=1200&q=85') center/cover}
-.screen#screen-title{background:linear-gradient(180deg,rgba(5,14,27,.45),#0b1424 72%),url('https://images.unsplash.com/photo-1509233725247-49e657c54213?auto=format&fit=crop&w=1200&q=85') center/cover}
-.simon-pad{height:112px;box-shadow:0 10px 24px #0008,inset 0 2px 8px #ffffff30}
-.poker-result{background:rgba(5,16,22,.92);backdrop-filter:blur(8px)}
-@media(max-width:420px){.hero-art{height:150px}.adventure-art{height:140px}.card-art{height:62px}}
+
+
+/* Wrestling ring visual pass */
+.live-ring{position:relative;min-height:360px;border:8px solid #b51f2b;border-radius:22px;background:radial-gradient(ellipse at 50% 58%,#3e4550 0%,#202833 42%,#0b111b 78%);box-shadow:0 22px 40px #0009,inset 0 0 0 5px #e6c36b,inset 0 0 45px #000b;overflow:hidden;perspective:900px}
+.live-ring:before{content:"";position:absolute;inset:78px 7% 32px;background:linear-gradient(145deg,#38404a,#111923);border:7px solid #d2b06a;transform:rotateX(13deg);box-shadow:0 14px 24px #0009}
+.live-ring:after{content:"MAIN EVENT • WRESTLING";position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#e8c878;font-weight:1000;letter-spacing:3px;font-size:10px;text-shadow:0 2px 4px #000}
+.ring-ropes{inset:92px 4% 54px;border:0;border-top:5px solid #c32b38;border-bottom:5px solid #c32b38;box-shadow:0 35px 0 -30px #e8e8e8,0 -35px 0 -30px #e8e8e8;z-index:2}
+.actor{bottom:58px;width:92px;height:150px;z-index:4;transform:translateX(-50%);transform-style:preserve-3d}
+.wrestler{position:absolute;left:50%;bottom:0;width:76px;height:132px;transform:translateX(-50%);transform-style:preserve-3d;filter:drop-shadow(0 12px 8px #000b);transition:filter .15s}
+.wrestler i{position:absolute;display:block}
+.w-head{width:35px;height:38px;left:21px;top:2px;border-radius:45%;background:linear-gradient(120deg,#f1c7a1,#9d6548);border:2px solid #402b25;z-index:4}
+.w-body{width:52px;height:61px;left:12px;top:37px;border-radius:18px 18px 12px 12px;background:linear-gradient(100deg,#e5e7eb,#667085 45%,#202938);border:2px solid #111827;z-index:3}
+.w-arm{width:18px;height:56px;top:43px;border-radius:14px;background:linear-gradient(90deg,#d9a17d,#754c3b);border:2px solid #35251f;z-index:2}
+.w-arm.left{left:0;transform:rotate(22deg)}.w-arm.right{right:0;transform:rotate(-22deg)}
+.w-leg{width:22px;height:48px;top:88px;border-radius:8px 8px 12px 12px;background:linear-gradient(90deg,#273449,#090f1b);border:2px solid #05080e;z-index:1}
+.w-leg.left{left:15px;transform:rotate(5deg)}.w-leg.right{right:15px;transform:rotate(-5deg)}
+.wrestler b{position:absolute;top:60px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:1px;color:#fff;text-shadow:0 2px 3px #000;z-index:5}
+.ben-wrestler .w-body{background:linear-gradient(100deg,#b91c1c,#4b0b14 55%,#1f080d)}
+.ben-wrestler .w-leg{background:linear-gradient(90deg,#27272a,#09090b)}
+.liad-wrestler .w-body{background:linear-gradient(100deg,#0ea5e9,#075985 55%,#082f49)}
+.wrestler.guarding{filter:drop-shadow(0 0 12px #38bdf8)}
+.wrestle-hit{animation:wrestleHit .34s ease-in-out}
+@keyframes wrestleHit{0%{transform:translateX(-50%) rotate(0)}35%{transform:translateX(-50%) rotate(22deg) translateY(10px)}100%{transform:translateX(-50%) rotate(0)}}
+.arena-controls{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 
 </style>
 </head>
@@ -722,7 +727,7 @@
       <span>סטמינה: <span id="liad-stamina">100</span>%</span>
     </div>
     <p style="text-align:center; font-size:12px; color:var(--text-muted); margin:0 0 4px 0;">
-      זוז שמאלה/ימינה (או חצים/A-D), התחמק מהסתערות של בן, חסום או תן התנגשות/הטלה בטווח קרוב!
+      קרב היאבקות: התקרב, תן מכה, תפוס את בן והשלם הטלה. חסום או התחמק מהתקפות שלו!
     </p>
 
     <div class="live-ring" id="ben-ring">
@@ -745,16 +750,12 @@
       <div class="impact-pop" id="ben-callouts">התקרב לבן ותקוף!</div>
 
       <div class="actor" id="actor-liad" style="left:22%;">
-        <div class="actor-liad-body" id="liad-sprite">🏃‍♂️</div>
+        <div class="wrestler liad-wrestler" id="liad-sprite"><i class="w-head"></i><i class="w-body"></i><i class="w-arm left"></i><i class="w-arm right"></i><i class="w-leg left"></i><i class="w-leg right"></i><b>LIAD</b></div>
       </div>
 
       <div class="actor" id="actor-ben" style="left:78%;">
         <div class="telegraph-ring" id="ben-warn">⚠️ מסתער!</div>
-        <div class="actor-ben-body" id="ben-sprite">
-          <div class="ben-mini-hat">🎩</div>
-          <div class="ben-mini-face">🧔🏻</div>
-          <div class="ben-mini-tag">חליפה • ציצית</div>
-        </div>
+        <div class="wrestler ben-wrestler" id="ben-sprite"><i class="w-head"></i><i class="w-body"></i><i class="w-arm left"></i><i class="w-arm right"></i><i class="w-leg left"></i><i class="w-leg right"></i><b>BEN</b></div>
       </div>
     </div>
 
@@ -762,7 +763,7 @@
       <button class="ctrl-btn" id="btn-move-left">◀ שמאלה</button>
       <button class="ctrl-btn" id="btn-move-right">ימינה ▶</button>
       <button class="ctrl-btn ctrl-block" id="btn-guard">🛡️ הגנה</button>
-      <button class="ctrl-btn ctrl-strike" id="btn-tackle">🤼 הטלה!</button>
+      <button class="ctrl-btn ctrl-strike" id="btn-tackle">💥 מכה / הטלה</button>
     </div>
 
     <button class="btn btn-secondary" style="margin-top:10px;" onclick="initBen()">אפס זירה 🔄</button>
@@ -1086,7 +1087,7 @@
     }
     if (gadiInput.length === gadiSeq.length) {
       addScore(200, 'בול על התו! +200');
-      if (gadiSeq.length >= 3) {
+      if (gadiSeq.length >= 4) {
         toast('עברת את הבית של גדי! יאללה לארז!');
         setTimeout(() => startRoom(3), 1200);
       } else {
@@ -1216,14 +1217,14 @@
     const dist = Math.abs(benArena.benX - benArena.liadX);
     if (dist <= 16) {
       const counterBonus = benArena.benState === 'windup' || benArena.benState === 'lunge' ? 10 : 0;
-      const dmg = 18 + counterBonus;
+      const dmg = 25 + counterBonus;
       benArena.benHP = Math.max(0, benArena.benHP - dmg);
       benArena.benX = Math.min(92, Math.max(8, benArena.benX + dir * 14));
       benArena.benState = 'stunned';
       benArena.benTimer = 0.65;
       tone(620, 'triangle', 0.18, 0.14);
       addScore(110, counterBonus ? `קאונטר חזק על בן! -${dmg}` : `הטלה בזירה! -${dmg}`);
-      setBenBanner(counterBonus ? `קאונטר קטלני! -${dmg} לבן` : `הטלת את בן! -${dmg}`);
+      setBenBanner(counterBonus ? `קאונטר והטלה! בן הוטח בזירה · ${dmg}-` : `תפסת והטלת את בן! ${dmg}-`);
       if (benArena.benHP <= 0) {
         stopBenLoop();
         toast('הפלת את בן מקבולה בזירה! עוברים לבוס אדי! 🚢');
@@ -1449,28 +1450,5 @@
 </script>
 
 <script>
-/* Replace the placeholder vector thumbnails with full-bleed room photography. */
-(function(){
- const photos=[
-  'https://images.unsplash.com/photo-1509233725247-49e657c54213?auto=format&fit=crop&w=1400&q=88',
-  'https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=1200&q=88',
-  'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=88',
-  'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=88',
-  'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1200&q=88',
-  'https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?auto=format&fit=crop&w=1200&q=88'
- ];
- const set=(el,url)=>{if(el)el.style.setProperty('background-image','linear-gradient(0deg,rgba(2,8,18,.24),rgba(2,8,18,.02)),url("'+url+'")','important')};
- const apply=()=>{
-  const hero=document.querySelector('#screen-title .hero-art');set(hero,photos[0]);
-  const cards=[...document.querySelectorAll('#screen-title .room-card .card-art')];
-  cards.forEach((el,i)=>set(el,photos[i+1]));
-  const rooms=[1,2,3,4,5];
-  rooms.forEach((n,i)=>set(document.querySelector('#screen-room'+n+' .adventure-art'),photos[i+1]));
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
- window.addEventListener('pageshow',apply);
-})();
-</script>
-
 </body>
 </html>
