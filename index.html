@@ -564,6 +564,27 @@
   @media(max-width:420px){.poker-heading{gap:8px;align-items:flex-start}.poker-info{gap:6px}.poker-info>div{min-width:0}.poker-info strong{font-size:clamp(14px,4vw,20px)}}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* LIVE ROOM UPGRADE */
+.hero-art,.adventure-art,.card-art{background-size:cover!important;background-position:center!important;isolation:isolate}
+.hero-art:after,.adventure-art:after,.card-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(2,8,18,.42),rgba(2,8,18,.04) 65%);pointer-events:none}
+.hero-art{height:190px;border-radius:24px;box-shadow:0 18px 45px #0009, inset 0 0 0 1px #ffffff35}
+.card-art{height:82px;border-radius:13px;filter:saturate(1.12)}
+.adventure-art{height:180px;border-radius:20px}
+.room-card{padding:10px 8px 13px;transition:transform .2s,box-shadow .2s}
+.room-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px #0008,0 0 0 1px #e9bd6b66}
+.room-card .name{font-size:14px}.room-card .sub{font-size:11px}
+.poker-screen{background:linear-gradient(180deg,rgba(4,15,18,.3),#07120f 65%),url('https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=1200&q=85') center/cover fixed}
+.table-felt{min-height:310px}
+.screen#screen-room2{background:linear-gradient(180deg,rgba(5,9,25,.45),#080d1c 65%),url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=85') center/cover}
+.screen#screen-room3{background:linear-gradient(180deg,rgba(24,10,3,.35),#120b08 70%),url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85') center/cover}
+.screen#screen-room4{background:linear-gradient(180deg,rgba(8,8,15,.38),#080a12 72%),url('https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1200&q=85') center/cover}
+.screen#screen-room5{background:linear-gradient(180deg,rgba(2,12,23,.38),#06111d 72%),url('https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?auto=format&fit=crop&w=1200&q=85') center/cover}
+.screen#screen-title{background:linear-gradient(180deg,rgba(5,14,27,.45),#0b1424 72%),url('https://images.unsplash.com/photo-1509233725247-49e657c54213?auto=format&fit=crop&w=1200&q=85') center/cover}
+.simon-pad{height:112px;box-shadow:0 10px 24px #0008,inset 0 2px 8px #ffffff30}
+.poker-result{background:rgba(5,16,22,.92);backdrop-filter:blur(8px)}
+@media(max-width:420px){.hero-art{height:150px}.adventure-art{height:140px}.card-art{height:62px}}
+
 </style>
 </head>
 <body>
@@ -1065,7 +1086,7 @@
     }
     if (gadiInput.length === gadiSeq.length) {
       addScore(200, 'בול על התו! +200');
-      if (gadiSeq.length >= 4) {
+      if (gadiSeq.length >= 3) {
         toast('עברת את הבית של גדי! יאללה לארז!');
         setTimeout(() => startRoom(3), 1200);
       } else {
@@ -1238,7 +1259,7 @@
     benArena.benTimer -= dt;
     if (benArena.benState === 'stalk') {
       const toLiad = benArena.liadX > benArena.benX ? 1 : -1;
-      benArena.benX += toLiad * 24 * dt;
+      benArena.benX += toLiad * 18 * dt;
       if (benArena.benTimer <= 0) {
         benArena.benState = 'windup';
         benArena.benTimer = 0.52;
@@ -1252,7 +1273,7 @@
         tone(210, 'sawtooth', 0.14, 0.11);
       }
     } else if (benArena.benState === 'lunge') {
-      benArena.benX = Math.min(92, Math.max(8, benArena.benX + benArena.benDir * 82 * dt));
+      benArena.benX = Math.min(92, Math.max(8, benArena.benX + benArena.benDir * 65 * dt));
       if (Math.abs(benArena.benX - benArena.liadX) <= 13 && benArena.tackleActive <= 0) {
         if (benArena.guarding) {
           benArena.benX = Math.min(92, Math.max(8, benArena.benX - benArena.benDir * 12));
@@ -1261,11 +1282,11 @@
           tone(330, 'triangle', 0.12, 0.1);
           setBenBanner('חסמת את ההסתערות של בן! תקוף עכשיו!');
         } else {
-          benArena.liadHP = Math.max(0, benArena.liadHP - 16);
+          benArena.liadHP = Math.max(0, benArena.liadHP - 10);
           benArena.benState = 'stalk';
           benArena.benTimer = 1.1;
           tone(135, 'sawtooth', 0.18, 0.12);
-          setBenBanner('בן פגע בליעד! (-16 חיים)');
+          setBenBanner('בן פגע בליעד! (-10 חיים)');
           if (benArena.liadHP <= 0) {
             stopBenLoop();
             setBenBanner('בן הפיל את ליעד! לחץ "אפס זירה" לנסות שוב.');
@@ -1426,5 +1447,30 @@
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
   };
 </script>
+
+<script>
+/* Replace the placeholder vector thumbnails with full-bleed room photography. */
+(function(){
+ const photos=[
+  'https://images.unsplash.com/photo-1509233725247-49e657c54213?auto=format&fit=crop&w=1400&q=88',
+  'https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=1200&q=88',
+  'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=88',
+  'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=88',
+  'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1200&q=88',
+  'https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?auto=format&fit=crop&w=1200&q=88'
+ ];
+ const set=(el,url)=>{if(el)el.style.setProperty('background-image','linear-gradient(0deg,rgba(2,8,18,.24),rgba(2,8,18,.02)),url("'+url+'")','important')};
+ const apply=()=>{
+  const hero=document.querySelector('#screen-title .hero-art');set(hero,photos[0]);
+  const cards=[...document.querySelectorAll('#screen-title .room-card .card-art')];
+  cards.forEach((el,i)=>set(el,photos[i+1]));
+  const rooms=[1,2,3,4,5];
+  rooms.forEach((n,i)=>set(document.querySelector('#screen-room'+n+' .adventure-art'),photos[i+1]));
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
+ window.addEventListener('pageshow',apply);
+})();
+</script>
+
 </body>
 </html>
